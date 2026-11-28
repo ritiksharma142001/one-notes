@@ -828,3 +828,47 @@
     transition: none;
   }
 }
+
+/* ---------------- linked notes */
+.field {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+.linkedList {
+  margin: 0.8rem 0;
+  padding: 0;
+  list-style: none;
+}
+.linkedList li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ed-border);
+}
+.linkedActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.linkedActions .check {
+  margin: 0;
+}
+.linkedFound {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+}
+.fileList {
+  max-height: 12rem;
+  margin: 0.4rem 0;
+  overflow: auto;
+  font-size: 0.8rem;
+}

@@ -344,3 +344,30 @@ If it says **`[SUCCESS]`**, it's safe to push. If not, the error tells you the f
 - Use a table whenever you compare two or more things.
 - End the page with `## Interview quick answers`.
 - Link to related notes instead of repeating them.
+
+---
+
+## Linked notes (from other GitHub repos)
+
+Bring in Markdown notes from **any public GitHub repository** and keep them in sync with it.
+
+1. Open the [editor](https://ritiksharma142001.github.io/one-notes/editor/) → **🔗 Linked** (sidebar) or **Link notes from GitHub**.
+2. Paste a link — a repo (`https://github.com/owner/repo`), a folder (`…/tree/main/folder`) or one file (`…/blob/main/note.md`) — and press **Check**.
+3. Check the files and the licence, set the sidebar title and folder, then **Link & commit**.
+
+What happens:
+
+- Every `.md` file is copied to `docs/linked/<folder>/` in **one commit**, with clean URLs (`01. Scaling/Readme.md` → `01-scaling/index.md`), sidebar order from number prefixes, titles from the first heading, and a credit line linking to the source.
+- Pages are plain Markdown (`format: md`), so HTML and `{ }` in other people's notes can't break the build.
+- Links between the linked notes keep working; pictures load from the source repo, **pinned to the synced commit** (nothing big is copied); other links go to the file on GitHub.
+- `linked-notes.json` records each link: source, branch, folder, the commit it was synced at and the files it wrote.
+
+Keeping it up to date:
+
+- **Sync now** (in the Linked notes panel) pulls the owner's latest version right away.
+- **Auto-sync** (on by default): [`.github/workflows/sync-linked-notes.yml`](.github/workflows/sync-linked-notes.yml) runs every hour, re-imports any link whose source has a new commit, commits it and starts the GitHub Pages deploy. You can also run it by hand from the Actions tab.
+- **Unlink** deletes the copied files (the source isn't touched).
+
+Don't edit linked notes here — the next sync replaces them. Edit the source (each page's **Edit this page** opens it on GitHub).
+
+Repositories without a licence: the author keeps all rights, so the editor asks you to confirm you have permission before copying them to this public site.

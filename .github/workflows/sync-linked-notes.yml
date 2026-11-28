@@ -1,0 +1,35 @@
+name: Sync linked notes
+
+# Pulls updates from the GitHub repos linked in linked-notes.json (Linked notes
+# in the editor) and redeploys the site when any of them changed.
+on:
+  schedule:
+    - cron: '23 * * * *' # every hour
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only this link (its slug); empty = all with auto-sync on'
+        required: false
+        default: ''
+
+permissions:
+  contents: write # commit the updated notes
+  actions: write # start the Pages deploy
+
+concurrency:
+  group: sync-linked-notes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-linked-notes.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ONLY: ${{ github.event.inputs.only }}

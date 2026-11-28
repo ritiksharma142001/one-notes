@@ -10,6 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useColorMode } from '@docusaurus/theme-common';
 import { BRANCH, GitHub, OWNER, REPO, REPO_URL, SIGN_IN_URL, fileToBase64, tokenStore } from './github';
 import * as M from './markdown';
+import LinkedNotes from './LinkedNotes';
 import s from './editor.module.css';
 
 const DRAFT_PREFIX = 'one-notes.draft:';
@@ -885,6 +886,11 @@ export default function Editor() {
             <button type="button" className="button button--secondary button--sm" onClick={() => setDialog({ type: 'folder', parent: doc ? doc.folder : '' })}>
               + Folder
             </button>
+            {gh && (
+              <button type="button" className="button button--secondary button--sm" onClick={() => setDialog({ type: 'linked' })} title="Link notes from another GitHub repo and keep them in sync">
+                🔗 Linked
+              </button>
+            )}
           </div>
           <input className={`${s.input} ${s.search}`} placeholder="Filter notes…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter notes" />
           <div className={s.treeWrap}>
@@ -936,6 +942,10 @@ export default function Editor() {
                 <button type="button" className={s.card} onClick={() => setDialog({ type: 'folder', parent: '' })}>
                   <b>📁 New folder</b>
                   <span>A new section or sub-section in the sidebar.</span>
+                </button>
+                <button type="button" className={s.card} onClick={() => (gh ? setDialog({ type: 'linked' }) : setGuest(false))}>
+                  <b>🔗 Link notes from GitHub</b>
+                  <span>Bring in Markdown notes from any public repo and keep them in sync with it.</span>
                 </button>
                 <button type="button" className={s.card} onClick={() => (gh ? setNavOpen(true) : setGuest(false))}>
                   <b>✏️ Edit a note</b>
@@ -1234,6 +1244,20 @@ export default function Editor() {
         </div>
       )}
 
+      {dialog && dialog.type === 'linked' && gh && (
+        <LinkedNotes
+          Modal={Modal}
+          token={token}
+          gh={gh}
+          canPush={canPush}
+          flash={flash}
+          onClose={() => setDialog(null)}
+          onCommitted={(sha) => {
+            loadSnapshot(sha);
+            pollDeploy(sha, `https://${OWNER}.github.io/${REPO}/`);
+          }}
+        />
+      )}
       {dialog && dialog.type === 'new' && (
         <NewNoteDialog
           folders={folders}
