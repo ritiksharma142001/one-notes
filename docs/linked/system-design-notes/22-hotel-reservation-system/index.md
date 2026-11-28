@@ -1,6 +1,7 @@
 ---
 title: "Chapter 22: Hotel Reservation System"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/22.%20Hotel%20Reservation%20System/README.md
 ---
 

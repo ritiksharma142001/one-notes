@@ -16,6 +16,10 @@
  */
 
 export const MANIFEST = 'linked-notes.json';
+/** Bump when the import output changes: links made by an older version are re-imported on the next sync. */
+export const IMPORTER = 2;
+/** Does this link need importing again (new source commit, or made by an older importer)? */
+export const stale = (link, info) => info.sha !== link.sha || link.importer !== IMPORTER;
 export const ROOT = 'docs/linked';
 const MAX_FILES = 400;
 const IMAGE = /\.(png|jpe?g|gif|svg|webp|avif|bmp|ico)$/i;
@@ -229,7 +233,9 @@ function transform(text, srcPath, targetRel, ctx) {
   const fm = [
     '---',
     `title: ${JSON.stringify(title)}`,
-    'format: md',
+    // Plain Markdown (+ HTML), not MDX: Docusaurus reads this from `mdx.format`.
+    'mdx:',
+    '  format: md',
     `custom_edit_url: ${blobUrl(info, info.ref, srcPath)}`,
     ...(position != null && !/\/index\.md$|^index\.md$/.test(targetRel) ? [`sidebar_position: ${position}`] : []),
     '---',
@@ -288,6 +294,7 @@ export async function buildLink(info, link, fetchText, prev) {
     path: info.path,
     auto: link.auto !== false,
     sha: info.sha,
+    importer: IMPORTER,
     syncedAt: new Date().toISOString(),
     license: info.license,
     files,

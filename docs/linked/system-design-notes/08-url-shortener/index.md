@@ -1,6 +1,7 @@
 ---
 title: "Chapter 8: Design a URL Shortener"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/08.%20URL%20Shortener/Readme.md
 ---
 

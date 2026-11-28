@@ -10,7 +10,8 @@
       "path": "",
       "auto": true,
       "sha": "9d8388721e7231442763ad37398b8d82224aa68f",
-      "syncedAt": "2026-11-28T19:21:54.843Z",
+      "importer": 2,
+      "syncedAt": "2026-11-28T19:30:41.730Z",
       "license": null,
       "files": [
         "docs/linked/system-design-notes/01-scaling/index.md",

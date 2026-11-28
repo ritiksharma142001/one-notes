@@ -1,6 +1,7 @@
 ---
 title: "Chapter 4: Design a Rate Limiter"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/04.%20Rate%20Limiter/Readme.md
 ---
 

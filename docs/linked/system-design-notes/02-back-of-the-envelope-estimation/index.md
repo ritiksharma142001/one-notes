@@ -1,6 +1,7 @@
 ---
 title: "Chapter 2: Back-of-the-Envelope Estimation"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/02.%20Back%20Of%20the%20Envelope%20Estimation/Readme.md
 ---
 

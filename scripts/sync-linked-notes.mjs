@@ -9,7 +9,7 @@
  *      ONLY (optional link slug), DRY=1 (print, don't commit).
  */
 import { readFileSync } from 'node:fs';
-import { Api, buildLink, inspect, MANIFEST, readLinks, withEntry } from '../src/notes-editor/linked.mjs';
+import { Api, buildLink, inspect, MANIFEST, readLinks, stale, withEntry } from '../src/notes-editor/linked.mjs';
 
 const [owner, repo] = String(process.env.GITHUB_REPOSITORY || 'ritiksharma142001/one-notes').split('/');
 const branch = process.env.BRANCH || 'main';
@@ -34,7 +34,7 @@ const updated = [];
 for (const link of links) {
   try {
     const info = await inspect(api, { owner: link.owner, repo: link.repo, ref: link.ref, path: link.path });
-    if (info.sha === link.sha) {
+    if (!stale(link, info)) {
       console.log(`✓ ${link.title}: up to date (${info.sha.slice(0, 7)})`);
       continue;
     }
@@ -76,5 +76,8 @@ const message = `Sync linked notes\n\n${updated.map((u) => `- ${u}`).join('\n')}
 const commit = await api.req(`${R}/git/commits`, { method: 'POST', body: { message, tree: newTree.sha, parents: [head] } });
 await api.req(`${R}/git/refs/heads/${branch}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
 console.log(`Committed ${commit.sha.slice(0, 7)}.`);
-await api.req(`${R}/actions/workflows/deploy.yml/dispatches`, { method: 'POST', body: { ref: branch } });
-console.log('Started the GitHub Pages deploy.');
+// Pushes with the Actions token don't start other workflows; with a personal token the push already does.
+if (!process.env.NO_DISPATCH) {
+  await api.req(`${R}/actions/workflows/deploy.yml/dispatches`, { method: 'POST', body: { ref: branch } });
+  console.log('Started the GitHub Pages deploy.');
+}

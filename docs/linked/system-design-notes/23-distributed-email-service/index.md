@@ -1,6 +1,7 @@
 ---
 title: "Chapter 23: Distributed Email Service"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/23.%20Distributed%20Email%20Service/README.md
 ---
 

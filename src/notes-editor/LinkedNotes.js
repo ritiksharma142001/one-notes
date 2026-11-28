@@ -6,7 +6,7 @@
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import { BRANCH, OWNER, REPO, REPO_URL } from './github';
-import { Api, MANIFEST, ROOT, buildLink, inspect, parseSource, readLinks, slugify, withEntry } from './linked.mjs';
+import { Api, MANIFEST, ROOT, buildLink, inspect, parseSource, readLinks, slugify, stale, withEntry } from './linked.mjs';
 import s from './editor.module.css';
 
 const SITE = `https://${OWNER}.github.io/${REPO}/`;
@@ -105,7 +105,7 @@ export default function LinkedNotes({ Modal, token, gh, canPush, onClose, onComm
     setErr('');
     try {
       const info = await inspect(api, { owner: link.owner, repo: link.repo, ref: link.ref, path: link.path });
-      if (info.sha === link.sha && !force) {
+      if (!stale(link, info) && !force) {
         flash(`${link.title} is up to date`);
         return;
       }

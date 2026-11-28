@@ -1,6 +1,7 @@
 ---
 title: "Chapter 27: Digital Wallet"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/27.%20%20Digital%20Wallet/README.md
 ---
 

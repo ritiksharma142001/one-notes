@@ -1,6 +1,7 @@
 ---
 title: "Chapter 21: Ad Click Event Aggregation"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/21.%20Ad%20Click%20Event%20Aggregation/README.md
 ---
 

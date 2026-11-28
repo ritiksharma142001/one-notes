@@ -1,6 +1,7 @@
 ---
 title: "Chapter 14: Design YouTube"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/14.%20Youtube/Readme.md
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Chapter 18: Google Maps"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/18.%20Google%20Maps/README.md
 ---
 

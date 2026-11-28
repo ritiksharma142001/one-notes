@@ -1,6 +1,7 @@
 ---
 title: "Chapter 15: Design Google Drive"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/15.%20Google%20Drive/Readme.md
 ---
 

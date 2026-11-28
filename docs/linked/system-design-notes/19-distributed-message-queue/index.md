@@ -1,6 +1,7 @@
 ---
 title: "Chapter 19: Distributed Message Queue"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/19.%20Distributed%20Message%20Queue/README.md
 ---
 

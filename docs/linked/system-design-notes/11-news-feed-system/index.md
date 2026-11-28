@@ -1,6 +1,7 @@
 ---
 title: "Chapter 11: Design a News Feed System"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/11.%20News%20Feed%20System/Readme.md
 ---
 

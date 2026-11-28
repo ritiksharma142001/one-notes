@@ -1,6 +1,7 @@
 ---
 title: "Chapter 16: Proximity Service"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/16.%20Proximity%20Service/Readme.md
 ---
 

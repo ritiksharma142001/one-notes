@@ -1,6 +1,7 @@
 ---
 title: "Chapter 28: Stock Exchange"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/28.%20Stock%20Exchange/README.md
 ---
 

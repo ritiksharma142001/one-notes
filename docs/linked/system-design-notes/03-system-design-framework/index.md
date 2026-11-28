@@ -1,6 +1,7 @@
 ---
 title: "Chapter 3: A Framework for System Design Interviews"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/03.%20System%20Design%20Framework/Readme.md
 ---
 

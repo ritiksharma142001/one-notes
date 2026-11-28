@@ -1,6 +1,7 @@
 ---
 title: "Chapter 17: Nearby Friends"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/17.%20Nearby%20Friends/README.md
 ---
 

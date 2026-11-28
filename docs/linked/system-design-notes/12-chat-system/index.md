@@ -1,6 +1,7 @@
 ---
 title: "Chapter 12: Design a Chat System"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/12.%20Chat%20System/Readme.md
 ---
 

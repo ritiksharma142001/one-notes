@@ -1,6 +1,7 @@
 ---
 title: "Chapter 6: Design a Key-Value Store"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/06.%20Key-Value%20Store/Readme.md
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Chapter 13: Design a Search Autocomplete System"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/13.%20Search%20Autocomplete/Readme.md
 ---
 

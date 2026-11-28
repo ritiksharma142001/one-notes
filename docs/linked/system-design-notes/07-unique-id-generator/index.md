@@ -1,6 +1,7 @@
 ---
 title: "Chapter 7: Design a Unique ID Generator in Distributed Systems"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/07.%20Unique-Id%20Generator/Readme.md
 ---
 

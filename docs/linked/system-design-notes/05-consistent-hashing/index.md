@@ -1,6 +1,7 @@
 ---
 title: "Chapter 5: Design Consistent Hashing"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/05.%20Consistent%20Hashing/Readme.md
 ---
 

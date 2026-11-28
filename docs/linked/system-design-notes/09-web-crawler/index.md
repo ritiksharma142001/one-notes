@@ -1,6 +1,7 @@
 ---
 title: "Chapter 9: Design a Web Crawler"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/09.%20Web%20Crawler/Readme.md
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Chapter 25: Real-time Gaming Leaderboard"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/25.%20Real-time%20Gaming%20Leaderboard/README.md
 ---
 

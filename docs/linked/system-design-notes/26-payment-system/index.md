@@ -1,6 +1,7 @@
 ---
 title: "Chapter 26: Payment System"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/26.%20Payment%20System/README.md
 ---
 

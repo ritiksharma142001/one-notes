@@ -1,6 +1,7 @@
 ---
 title: "Chapter 24: S3-like Object Storage"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/24.%20S3-like%20Object%20Storage/README.md
 ---
 

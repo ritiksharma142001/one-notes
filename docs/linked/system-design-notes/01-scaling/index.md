@@ -1,6 +1,7 @@
 ---
 title: "Chapter 1: Scale from Zero to Millions of Users"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/01.%20Scaling/Readme.md
 ---
 

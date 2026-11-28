@@ -1,6 +1,7 @@
 ---
 title: "Chapter 20: Metrics Monitoring and Alerting System"
-format: md
+mdx:
+  format: md
 custom_edit_url: https://github.com/liquidslr/system-design-notes/blob/main/20.%20Metrics%20Monitoring%20and%20Alerting%20System/README.md
 ---
 
