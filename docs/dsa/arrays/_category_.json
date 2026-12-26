@@ -1,0 +1,9 @@
+{
+  "label": "Arrays",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "Array problems grouped by pattern: basics, sums, and the classic one-pass tricks.",
+    "slug": "/dsa/arrays"
+  }
+}

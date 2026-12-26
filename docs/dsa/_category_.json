@@ -1,0 +1,9 @@
+{
+  "label": "DSA",
+  "position": 1.5,
+  "link": {
+    "type": "generated-index",
+    "description": "Data structures and algorithms in Java: each problem from the simple idea to the best one, with code, cost and common mistakes.",
+    "slug": "/dsa"
+  }
+}
