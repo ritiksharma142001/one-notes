@@ -1,0 +1,9 @@
+{
+  "label": "Binary Search",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Binary search in Java: boundaries, rotated arrays, matrices and searching on the answer.",
+    "slug": "/dsa/binary-search"
+  }
+}
